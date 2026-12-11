@@ -1,0 +1,20 @@
+{
+  "name": "solwatch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous Solana portfolio risk watchdog, grounded in CoinGecko data",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "run": "node scripts/run-once.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
