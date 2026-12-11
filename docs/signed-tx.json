@@ -1,0 +1,21 @@
+{
+  "network": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "preparedAt": "2026-12-11T05:49:16.581Z",
+  "signer": "FSAoqr5wv1EF6N3nWtHzwgU1WNKvWbqHpjjJUmPWDdKR",
+  "destination": "CXbz7PfdcfQfsgDXSWggDt4KwGqfjsWz9MB2tLohTAu5",
+  "lamports": 1000000,
+  "blockhash": "3bXtDUUmwPf5wyEMjFpb6UXeN6GJH8CBbWVmueXYgtoU",
+  "lastValidBlockHeight": 518830416,
+  "signature": "vUbOEiKb1TlPzhI7wX+0UpDdR2YnHH6WEREplKs0WJ5wmnRptZtMELTM9mEijiGbwqjwTyjzKlUcCYGhASq5AQ==",
+  "signatureBase58": "4nVCdjCN6Nzd5P6JSytr5ZRYTsiP6iYesWPFvgDV9TQGt8BsskJPnx6fbDoHv2MvavVTK4dyUbvUN4UCxU7sWHma",
+  "messageBase64": "AQABA9Z2OgnBGBaeM626cxIHJud4NouL/c3wsU4UOoTJK1Esq0eJqWzJfBc2LuQgxboPefdj+xgVZ9BI+kWDpBHWCqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACaQCniEX1qbv+D+l8vfpBZ4oPxvyqovIFPEOOtM51O7AQICAAEMAgAAAEBCDwAAAAAA",
+  "messageLength": 150,
+  "verified": {
+    "solanaLibrary": true,
+    "nodeEd25519": true
+  },
+  "broadcast": false,
+  "broadcastNote": "Not broadcast. Solana devnet SOL now requires a GitHub OAuth grant at faucet.solana.com, and the project holds no grant. The message, the blockhash and the signature are real and verifiable offline.",
+  "verify": "npm run verify"
+}

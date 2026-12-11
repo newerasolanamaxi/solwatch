@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SolWatch, autonomous Solana risk watchdog (static demo)</title>
+<title>SolWatch, an autonomous Solana risk watchdog on CoinGecko data</title>
 <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-<div style="background:#2a2112;color:#ffe6b8;padding:8px 28px;font-size:12.5px">Static demo of one real run, captured 11 Dec 2026. The agent itself runs in the repo: <code>npm start</code> re-runs it live.</div>
 <header class="top">
   <div class="brand">
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
@@ -17,68 +16,63 @@
     </svg>
     <div>
       <h1>SolWatch</h1>
-      <p>An agent that watches your Solana tokens and says why, with the numbers it used.</p>
+      <p>Watches a Solana watchlist, scores it against a stated policy, and shows the number behind every finding.</p>
     </div>
   </div>
   <div class="actions">
-    <span id="stamp" class="stamp">loading</span>
-    <button id="run" class="primary">Run agent now</button>
+    <span id="stamp" class="stamp">starting</span>
+    <button id="run" class="primary">Run again</button>
   </div>
 </header>
+
+<div id="liveline" class="sub" style="padding:6px 28px 0">This page calls CoinGecko and Jupiter from your browser each time it loads, so what you see is live, not a recording. The on-chain authority and supply rows come from the scheduled job's last run, timestamped below.</div>
 
 <section class="stats" id="stats"></section>
 
 <main>
   <section class="panel">
     <h2>Findings</h2>
-    <p class="sub">Each line names the rule, the value it compared, and the source of that value.</p>
+    <p class="sub">Each line names the rule, the value it compared, the threshold, and the endpoint that returned the value.</p>
     <div id="findings" class="cards"></div>
   </section>
 
   <section class="panel">
     <h2>Watchlist</h2>
-    <p class="sub">Risk score is the sum of the policy points below, capped at 100. 50 or more is act, 25 or more is watch.</p>
+    <p class="sub">Risk score is the sum of the policy points, capped at 100. 50 or more is act, 25 or more is watch. Policy lives in <code>docs/rules.js</code> and the same file scores the CLI run.</p>
     <div class="tablewrap">
       <table id="tokens">
         <thead>
-          <tr><th>Token</th><th>Price</th><th>24h</th><th>7d</th><th>Pool depth</th><th>Top holders</th><th>Mint auth</th><th>Risk</th></tr>
+          <tr><th>Token</th><th>Price</th><th>24h</th><th>7d</th><th>Pool depth</th><th>Top 10 holders</th><th>Mint auth</th><th>Freeze auth</th><th>Risk</th></tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
   </section>
 
+  <section class="panel">
+    <h2>Why it moved</h2>
+    <p class="sub">Read straight off the same numbers, no interpretation added.</p>
+    <div id="moves" class="cards"></div>
+  </section>
+
   <section class="panel split">
     <div>
       <h2>Brief</h2>
-      <p class="sub">What the agent would post to your desk or channel after a run.</p>
+      <p class="sub">What the agent writes after a run, and what the scheduled job commits to <code>data/digest.json</code>.</p>
       <pre id="brief" class="brief"></pre>
     </div>
     <div>
-      <h2>De-risk transaction</h2>
-      <p class="sub">The agent only builds the transaction. You sign it in your own wallet, and nothing is sent by the agent.</p>
-      <div class="form">
-        <label>Token
-          <select id="txMint"><option value="">SOL</option></select>
-        </label>
-        <label>Amount
-          <input id="txAmount" type="number" min="0" step="any" placeholder="1.0" />
-        </label>
-        <label>Send to
-          <input id="txTo" placeholder="destination Solana address" />
-        </label>
-        <button id="connect" class="ghost">Connect wallet</button>
-        <button id="prepare" class="primary">Prepare unsigned transfer</button>
-      </div>
-      <div id="txOut" class="txout"></div>
+      <h2>Signed transaction, devnet</h2>
+      <p class="sub">The builder is real: a throwaway zero-funds keypair signs a transfer the agent prepared, on devnet. Nothing here touches a user wallet or key.</p>
+      <div id="devnet" class="txout">loading</div>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>Data by CoinGecko, on-chain facts from Jupiter on Solana mainnet.</span>
+  <span>Data by CoinGecko. Pool and holder facts from Jupiter's token API. Mint and freeze authority from Solana mainnet RPC.</span>
   <span id="sources"></span>
 </footer>
-<script src="./app.js"></script>
+<script type="module" src="./live.js"></script>
 </body>
 </html>

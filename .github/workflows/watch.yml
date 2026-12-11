@@ -1,0 +1,33 @@
+name: watch
+# The agent's own heartbeat: every 15 minutes it reads Solana mainnet and CoinGecko,
+# writes data/onchain.json and data/digest.json, and commits them so the published
+# dashboard shows the latest run. No secrets are used.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --omit=dev --no-audit --no-fund
+      - name: Read Solana mainnet for mint, freeze, supply and holder concentration
+        run: node scripts/snapshot.mjs
+      - name: Run the agent and write the digest
+        run: node scripts/run-once.mjs
+      - name: Publish the digest next to the dashboard
+        run: |
+          node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('data/last-run.json','utf8'));fs.writeFileSync('docs/digest.json',JSON.stringify({ranAt:r.startedAt||r.ranAt,tokens:r.tokens.map(t=>({symbol:t.symbol,score:t.score,verdict:t.verdict})),findings:r.findings.length,brief:r.brief},null,1));"
+      - name: Commit the run
+        run: |
+          git config user.name "solwatch-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/onchain.json data/last-run.json docs/onchain.json docs/digest.json
+          git diff --cached --quiet || git commit -m "agent run $(date -u +%FT%TZ)"
+          git push

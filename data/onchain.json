@@ -1,0 +1,97 @@
+{
+  "fetchedAt": "2026-12-11T05:50:27.172Z",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "slot": 480090901,
+  "tokens": {
+    "So11111111111111111111111111111111111111112": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts So11111111111111111111111111111111111111112",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 0,
+      "decimals": 9,
+      "top10Share": null
+    },
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+      "supply": 8336728697.393001,
+      "decimals": 6,
+      "top10Share": null
+    },
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 6861485326.9795,
+      "decimals": 6,
+      "top10Share": null
+    },
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 985840283.2457451,
+      "decimals": 9,
+      "top10Share": null
+    },
+    "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 9999957727.523867,
+      "decimals": 6,
+      "top10Share": null
+    },
+    "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 554997242.624859,
+      "decimals": 6,
+      "top10Share": null
+    },
+    "DAqFQV5woY3zgNzwxz6i2xVgLa1ZjoZcwaK1kgp2Httb": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts DAqFQV5woY3zgNzwxz6i2xVgLa1ZjoZcwaK1kgp2Httb",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 1000000000,
+      "decimals": 6,
+      "top10Share": null
+    },
+    "HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "supply": 999378993.940882,
+      "decimals": 6,
+      "top10Share": null
+    },
+    "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "mintAuthority": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
+      "freezeAuthority": null,
+      "supply": 7628065.831099375,
+      "decimals": 9,
+      "top10Share": null
+    },
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": {
+      "ok": true,
+      "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "mintAuthority": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+      "freezeAuthority": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
+      "supply": 3839902554.361255,
+      "decimals": 6,
+      "top10Share": null
+    }
+  }
+}

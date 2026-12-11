@@ -1,99 +1,142 @@
 # SolWatch
 
-An autonomous risk watchdog for a Solana token watchlist. It reads CoinGecko market data and on-chain Solana facts, scores every token against a written policy, and publishes a brief that names the exact value each finding compared. When something crosses a threshold it can build an unsigned de-risk transaction for you to sign in your own wallet. It never holds a key and never sends a transaction.
+An agent that watches a Solana token watchlist, scores every token against a stated policy,
+and shows the number, the threshold and the endpoint behind each finding.
 
-**Live demo:** https://newerasolanamaxi.github.io/solwatch/ (a static capture of one real run, the agent itself runs from this repo with `npm start`).
-**Demo video:** [docs/demo.mp4](docs/demo.mp4), 29 seconds, recorded from the running app.
+- **Live dashboard:** https://newerasolanamaxi.github.io/solwatch/ (calls CoinGecko and Jupiter from your browser on every load)
+- **Signed-transaction proof:** [`docs/signed-tx.json`](docs/signed-tx.json), re-verify with `npm run verify`
+- **Latest agent run:** [`docs/digest.json`](docs/digest.json), rewritten by the scheduled workflow
+- Built for the Superteam Earn x CoinGecko **Long Tail** hackathon, **AI Agents** track.
 
-![SolWatch dashboard](screenshots/1-dashboard.png)
-![Findings with evidence](screenshots/2-findings.png)
-![De-risk transaction builder](screenshots/3-transaction.png)
+## What it does
 
-## Why it exists
+1. Reads market data for ten Solana tokens from CoinGecko and on-chain facts from Solana
+   mainnet RPC and Jupiter's token API.
+2. Scores each token with a fixed, readable policy (`docs/rules.js`): drawdown, weekly
+   momentum, stablecoin peg, mint authority, freeze authority, holder concentration, pool
+   depth, holders leaving.
+3. Writes a short brief that names the rule that fired, the value it compared, and the
+   endpoint that returned the value. Nothing is invented: a rule that has no data behind it
+   stays silent rather than guessing.
+4. Prepares an unsigned transfer for anything that crosses the act line. The user signs it in
+   their own wallet. The agent holds no key and never sends.
 
-A holder with a handful of Solana tokens has no cheap way to be told, on a schedule, that one of them lost its liquidity, that its top holders now own most of the supply, or that its mint authority is still live. Reading four dashboards a day is the current answer. SolWatch does the round itself, applies the same policy every time, and writes down the number behind every claim so you can disagree with it.
+### Policy
 
-## Run it
-
-```sh
-git clone <this repo> && cd solwatch
-npm install
-cp .env.example .env          # optional: add a CoinGecko key for higher rate limits
-npm start                     # http://localhost:3000
-```
-
-One-off run, for cron or a scheduled job:
-
-```sh
-npm run run
-```
-
-`data/watchlist.json` is the watchlist: symbol, mint, CoinGecko id, role, and the policy thresholds for that token. Edit it to watch your own.
-
-## How the CoinGecko API is used
-
-`src/coingecko.mjs` is the only place that talks to CoinGecko.
-
-- `GET /coins/markets` gives every watched token's price, market cap, 24h volume and the 1h / 24h / 7d / 30d changes. Those are the inputs to the depeg, drawdown, momentum and volatility rules, and they are shown verbatim in the UI and the brief.
-- The client uses `pro-api.coingecko.com` with `x-cg-pro-api-key` when `CG_API_KEY` is set, and the free demo host otherwise. The same code path serves both, so a key only changes rate limits and the extra on-chain endpoints.
-- Responses are cached for 60 seconds so a run stays inside the free tier, and every finding carries the endpoint that produced its number.
-
-Data is attributed in the UI footer, in the brief, and in this README.
-
-## How Solana is used
-
-- **On-chain facts** (`src/solana.mjs`, `onchainFacts`): pool liquidity in USD, holder count, top-holder share, whether the mint and freeze authorities are revoked, and the 24h holder change, read per mint from Jupiter's indexed Solana mainnet data. These drive the liquidity, concentration, authority and holders-leaving rules.
-- **Wallet and transaction** (`buildTransfer`): the UI connects a browser wallet, and the server builds an unsigned SOL or SPL transfer with `@solana/web3.js` against a live blockhash. The user signs it in their own wallet. The agent has no key, signs nothing, and broadcasts nothing.
-
-## The policy
-
-Each signal adds points; the score is their sum, capped at 100.
-
-| Signal | Points | Source |
+| Rule | Threshold | Points |
 | --- | --- | --- |
-| Stablecoin more than 0.5% off peg | 40 | CoinGecko price |
-| 24h drawdown of 8% or more | 30 | CoinGecko 24h change |
-| Mint authority still live | 30 | Jupiter audit fields |
-| Top holders own more than 60% of supply | 25 | Jupiter audit fields |
-| Pool liquidity under $250k | 25 | Jupiter liquidity |
-| 7d change of -15% or worse | 20 | CoinGecko 7d change |
-| 24h change of -4% or worse | 15 | CoinGecko 24h change |
-| Freeze authority still live | 12 | Jupiter audit fields |
-| Top holders own more than 40% | 12 | Jupiter audit fields |
-| Pool liquidity under $1M | 12 | Jupiter liquidity |
-| Holders down more than 1% in 24h | 10 | Jupiter holder change |
-| 7d change of -8% or worse | 10 | CoinGecko 7d change |
+| Stablecoin off peg | > 0.50% from $1.00 | 40 |
+| Stablecoin peg drift | > 0.15% | 15 |
+| 24h drawdown | <= -8% | 30 |
+| 24h pullback | <= -4% | 15 |
+| Week down hard | <= -15% over 7d | 20 |
+| Week drifting down | <= -8% over 7d | 10 |
+| Mint authority still live | authority present | 30 |
+| Freeze authority still live | authority present | 12 |
+| Concentrated holders | top 10 hold > 60% | 25 |
+| Moderately concentrated | top 10 hold > 40% | 12 |
+| Very thin pool depth | < $250,000 | 25 |
+| Thin pool depth | < $1,000,000 | 12 |
+| Holders leaving | 24h holder change < -1% | 10 |
 
-50 or more is **act**, 25 or more is **watch**, below that is **ok**.
+Score is the sum, capped at 100. 50 or more is `act`, 25 or more is `watch`.
+
+## Data sources, by exact call
+
+| What | Call | Where it shows |
+| --- | --- | --- |
+| Price, 24h/7d/30d change, market cap, volume, 24h range, distance from ATH | `GET https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=...&price_change_percentage=1h,24h,7d,30d` | Price, 24h, 7d columns; drawdown and momentum rules |
+| Pool liquidity, holder count, holder change | `GET https://lite-api.jup.ag/tokens/v2/search?query=<mint>` | Pool depth column, liquidity rule, holders-leaving rule |
+| Mint authority, freeze authority, supply | `POST https://api.mainnet-beta.solana.com` `getAccountInfo` (jsonParsed) | Mint auth and Freeze auth columns |
+| Top-10 holder share | `POST https://api.mainnet-beta.solana.com` `getTokenLargestAccounts` | Top 10 holders column, concentration rule |
+
+The RPC reads run in `scripts/snapshot.mjs` and are written to `data/onchain.json` and
+`docs/onchain.json` with their timestamp and slot. The browser reads that snapshot and calls
+CoinGecko and Jupiter live.
+
+## What runs on its own
+
+`.github/workflows/watch.yml` runs every 15 minutes: it reads Solana mainnet, runs the agent,
+writes `docs/digest.json` and commits the result. The dashboard footer shows the timestamp of
+the on-chain snapshot it is displaying, so you can see how fresh the scheduled run is. If the
+workflow has not run recently, that timestamp says so.
+
+`data/onchain.json` carries the same information in the repository, and the last commit
+touched by the workflow is visible in the commit list.
+
+## The signed transaction
+
+`scripts/sign-proof.mjs` prepares a 0.001 SOL transfer, has a throwaway keypair sign it, and
+checks the signature twice: once with the Solana library that produced it, and once with
+Node's own ed25519 implementation, which shares no code with the signer.
+
+```
+signer      FSAoqr5wv1EF6N3nWtHzwgU1WNKvWbqHpjjJUmPWDdKR
+signature   4nVCdjCN6Nzd5P6JSytr5ZRYTsiP6iYesWPFvgDV9TQGt8BsskJPnx6fbDoHv2MvavVTK4dyUbvUN4UCxU7sWHma
+message     150 bytes (a real devnet blockhash, a real SystemProgram transfer)
+verified    solana library: true, node ed25519: true
+broadcast   no
+```
+
+**It was not broadcast.** Solana's devnet faucet now requires a GitHub OAuth grant, the
+public devnet RPC faucet is closed (`requestAirdrop` returns error 410), and this project does
+not hold such a grant, so the signer never received devnet SOL to pay the fee. The message,
+the blockhash and the signature are real, and anyone can check them without trusting this
+README:
+
+```
+npm run verify
+```
+
+That script uses only `node:crypto` and the JSON in `docs/signed-tx.json`. It needs no Solana
+library, no network and no key.
+
+No user wallet and no user key is involved anywhere in this project. The keypair in the proof
+is generated in memory for that run and never written to disk.
+
+## Run it yourself
+
+```
+git clone https://github.com/newerasolanamaxi/solwatch
+cd solwatch
+npm install
+npm run snapshot     # Solana mainnet: authority, supply, top-10 share -> data/onchain.json
+npm run run          # the agent: scores the watchlist, writes data/last-run.json, prints the brief
+npm test             # the policy's unit tests
+npm run proof        # prepare, sign and verify a fresh transaction
+npm run verify       # verify the published signature offline
+npm start            # local server with the same dashboard
+```
+
+The published dashboard is static: open `docs/index.html` through any static server, or use
+the GitHub Pages link above.
 
 ## What was tested, and what was not
 
-Tested, on 11 Dec 2026:
+Tested, and true of the build in this repository:
 
-- A full run over the ten-token default watchlist against live CoinGecko and live Jupiter data, in `npm start` and in `npm run run`. Ten tokens scored, three flagged, brief written.
-- The `/api/state`, `/api/run` and `/api/prepare-tx` routes, called over HTTP.
-- The dashboard rendering in headless Chromium, which is where the screenshots come from.
-- Transaction building: the unsigned transaction is produced and serialised. It has not been signed or broadcast in testing, because that needs a funded wallet and the user's own signature.
+- `npm test`: 9 unit tests over the scoring policy and the movement reader, all passing.
+- `npm run snapshot` against Solana mainnet: 10 of 10 watchlist mints read, including mint and
+  freeze authority, supply and top-10 holder share (see the slot and timestamp in
+  `data/onchain.json`).
+- The dashboard in headless Chromium against a local static server: 10 rows rendered, 10 of 10
+  tokens with on-chain facts, findings produced from the live CoinGecko response, and the
+  signed-transaction card rendered from `docs/signed-tx.json`.
+- `npm run verify`: the published signature verifies against the published message and signer
+  using only `node:crypto`.
 
-Not tested:
+Not tested, and not claimed:
 
-- A signed transaction end to end. The sign-and-broadcast path runs in your browser against your wallet, and it has not been exercised with real funds.
-- Long-running behaviour beyond a few hours, and the scheduled loop under load.
-- Any token outside the default watchlist, or a mint Jupiter does not index. A mint with no Jupiter record is scored on CoinGecko data alone and the missing on-chain facts are shown as `n/a`.
-- The CoinGecko Pro host. The client supports it, but the run above used the demo host with no key.
+- The transaction was never broadcast, for the faucet reason above. No devnet explorer link is
+  offered because there is no transaction on chain to look at.
+- The scheduled workflow's history starts when it is first committed. Before that, the only
+  runs are the ones recorded in `data/` and `docs/onchain.json`.
+- CoinGecko's free endpoint and Jupiter's public endpoint rate-limit bursts. When Jupiter
+  returns 429 the pool-depth and holders-leaving rules go quiet for that token instead of
+  inventing a value; the authority and concentration rules still work, because those come
+  from the RPC snapshot.
+- No live alerting to Telegram or email. The digest is published, not pushed.
 
-## Layout
+## License
 
-```
-src/coingecko.mjs   CoinGecko client and cache
-src/solana.mjs      on-chain facts, unsigned transaction builder
-src/agent.mjs       the policy engine and the brief
-src/server.mjs      HTTP server, JSON API, scheduler
-public/             dashboard (no framework, no build step)
-scripts/run-once.mjs  one-shot run for cron
-data/watchlist.json   the watchlist and its policy
-```
-
-## Licence
-
-MIT
+MIT. See [LICENSE](LICENSE).

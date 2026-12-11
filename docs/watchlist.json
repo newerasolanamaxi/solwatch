@@ -1,0 +1,136 @@
+{
+ "updatedAt": "2026-12-11",
+ "source": "mint addresses resolved from Jupiter token API",
+ "tokens": [
+  {
+   "symbol": "SOL",
+   "name": "Wrapped SOL",
+   "mint": "So11111111111111111111111111111111111111112",
+   "coingeckoId": "solana",
+   "role": "majors",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "USDC",
+   "name": "USD Coin",
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "coingeckoId": "usd-coin",
+   "role": "stable",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "coingeckoId": "jupiter-exchange-solana",
+   "role": "alt",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "JTO",
+   "name": "JITO",
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "coingeckoId": "jito-governance-token",
+   "role": "alt",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "coingeckoId": "pyth-network",
+   "role": "alt",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "RAY",
+   "name": "Raydium",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "coingeckoId": "raydium",
+   "role": "alt",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "BONK",
+   "name": "BONK COIN",
+   "mint": "DAqFQV5woY3zgNzwxz6i2xVgLa1ZjoZcwaK1kgp2Httb",
+   "coingeckoId": "bonk",
+   "role": "alt",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "WIF",
+   "name": "catwifhat",
+   "mint": "HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
+   "coingeckoId": "dogwifcoin",
+   "role": "alt",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "JitoSOL",
+   "name": "Jito Staked SOL",
+   "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "coingeckoId": "jito-staked-sol",
+   "role": "lst",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  },
+  {
+   "symbol": "USDT",
+   "name": "USDT",
+   "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "coingeckoId": "tether",
+   "role": "stable",
+   "policy": {
+    "maxDrawdown24h": 8,
+    "minLiquidityUsd": 1000000,
+    "maxTopHoldersShare": 0.5,
+    "depegBps": 50
+   }
+  }
+ ]
+}

@@ -6,7 +6,11 @@
   "description": "Autonomous Solana portfolio risk watchdog, grounded in CoinGecko data",
   "scripts": {
     "start": "node src/server.mjs",
-    "run": "node scripts/run-once.mjs"
+    "run": "node scripts/run-once.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "proof": "node scripts/sign-proof.mjs",
+    "verify": "node scripts/verify-proof.mjs",
+    "test": "node --test tests/rules.test.mjs"
   },
   "dependencies": {
     "@solana/web3.js": "^1.98.0"
