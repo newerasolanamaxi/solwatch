@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SolWatch, autonomous Solana risk watchdog (static demo)</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div style="background:#2a2112;color:#ffe6b8;padding:8px 28px;font-size:12.5px">Static demo of one real run, captured 11 Dec 2026. The agent itself runs in the repo: <code>npm start</code> re-runs it live.</div>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#19d3a2"/></linearGradient></defs>
+      <circle cx="16" cy="16" r="13" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+      <circle cx="16" cy="16" r="5" fill="url(#g)"/>
+    </svg>
+    <div>
+      <h1>SolWatch</h1>
+      <p>An agent that watches your Solana tokens and says why, with the numbers it used.</p>
+    </div>
+  </div>
+  <div class="actions">
+    <span id="stamp" class="stamp">loading</span>
+    <button id="run" class="primary">Run agent now</button>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<main>
+  <section class="panel">
+    <h2>Findings</h2>
+    <p class="sub">Each line names the rule, the value it compared, and the source of that value.</p>
+    <div id="findings" class="cards"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Watchlist</h2>
+    <p class="sub">Risk score is the sum of the policy points below, capped at 100. 50 or more is act, 25 or more is watch.</p>
+    <div class="tablewrap">
+      <table id="tokens">
+        <thead>
+          <tr><th>Token</th><th>Price</th><th>24h</th><th>7d</th><th>Pool depth</th><th>Top holders</th><th>Mint auth</th><th>Risk</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel split">
+    <div>
+      <h2>Brief</h2>
+      <p class="sub">What the agent would post to your desk or channel after a run.</p>
+      <pre id="brief" class="brief"></pre>
+    </div>
+    <div>
+      <h2>De-risk transaction</h2>
+      <p class="sub">The agent only builds the transaction. You sign it in your own wallet, and nothing is sent by the agent.</p>
+      <div class="form">
+        <label>Token
+          <select id="txMint"><option value="">SOL</option></select>
+        </label>
+        <label>Amount
+          <input id="txAmount" type="number" min="0" step="any" placeholder="1.0" />
+        </label>
+        <label>Send to
+          <input id="txTo" placeholder="destination Solana address" />
+        </label>
+        <button id="connect" class="ghost">Connect wallet</button>
+        <button id="prepare" class="primary">Prepare unsigned transfer</button>
+      </div>
+      <div id="txOut" class="txout"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Data by CoinGecko, on-chain facts from Jupiter on Solana mainnet.</span>
+  <span id="sources"></span>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>

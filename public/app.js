@@ -68,8 +68,19 @@ function render(run) {
 }
 
 async function load() {
-  const res = await fetch('/api/state');
-  render(await res.json());
+  // Live server first; the static demo under docs/ ships a real captured run
+  // in run.json and has no /api/state route.
+  try {
+    const res = await fetch('/api/state');
+    if (!res.ok) throw new Error('no live server');
+    render(await res.json());
+  } catch {
+    const res = await fetch('./run.json');
+    render(await res.json());
+    $('#stamp').textContent = 'static demo, a real captured run';
+    $('#run').disabled = true;
+    $('#run').textContent = 'Static demo';
+  }
 }
 
 $('#run').addEventListener('click', async () => {
