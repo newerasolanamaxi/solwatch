@@ -10,7 +10,8 @@
     "snapshot": "node scripts/snapshot.mjs",
     "proof": "node scripts/sign-proof.mjs",
     "verify": "node scripts/verify-proof.mjs",
-    "test": "node --test tests/rules.test.mjs"
+    "test": "node --test tests/rules.test.mjs",
+    "video": "node scripts/video-live.mjs"
   },
   "dependencies": {
     "@solana/web3.js": "^1.98.0"

@@ -4,6 +4,7 @@ An agent that watches a Solana token watchlist, scores every token against a sta
 and shows the number, the threshold and the endpoint behind each finding.
 
 - **Live dashboard:** https://newerasolanamaxi.github.io/solwatch/ (calls CoinGecko and Jupiter from your browser on every load)
+- **Demo video:** [`docs/demo.mp4`](docs/demo.mp4), a 38-second screen capture of the live page, silent, recorded with `npm run video`
 - **Signed-transaction proof:** [`docs/signed-tx.json`](docs/signed-tx.json), re-verify with `npm run verify`
 - **Latest agent run:** [`docs/digest.json`](docs/digest.json), rewritten by the scheduled workflow
 - Built for the Superteam Earn x CoinGecko **Long Tail** hackathon, **AI Agents** track.
@@ -106,6 +107,7 @@ npm test             # the policy's unit tests
 npm run proof        # prepare, sign and verify a fresh transaction
 npm run verify       # verify the published signature offline
 npm start            # local server with the same dashboard
+npm run video        # record docs/demo.mp4 against the published page
 ```
 
 The published dashboard is static: open `docs/index.html` through any static server, or use
