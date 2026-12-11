@@ -35,7 +35,12 @@ async function jupFacts(mint, tries = 2) {
       freezeAuthorityDisabled: a.freezeAuthorityDisabled ?? null,
       topHoldersShare: typeof a.topHoldersPercentage === 'number' ? a.topHoldersPercentage / 100 : null,
       liquidityUsd: t.liquidity ?? null,
-      holderChange24h: t.stats24h?.holderChange ?? null,
+      // Jupiter reports this as a percentage already; the policy expects a fraction.
+      holderChange24h: (() => {
+        const v = t.stats24h?.holderChange;
+        if (typeof v !== 'number') return null;
+        return Math.abs(v) > 1 ? v / 100 : v;
+      })(),
       holderCount: t.holderCount ?? null,
       organicScore: t.organicScore ?? null,
     };
