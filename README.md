@@ -7,6 +7,7 @@ and shows the number, the threshold and the endpoint behind each finding.
 - **Demo video:** [`docs/demo.mp4`](docs/demo.mp4), a 38-second screen capture of the live page, silent, recorded with `npm run video`
 - **Signed-transaction proof:** [`docs/signed-tx.json`](docs/signed-tx.json), re-verify with `npm run verify`
 - **Latest agent run:** [`docs/digest.json`](docs/digest.json), rewritten by the scheduled workflow
+- **MCP server:** `npm run mcp`, three tools another agent can call (see below)
 - Built for the Superteam Earn x CoinGecko **Long Tail** hackathon, **AI Agents** track.
 
 ## What it does
@@ -54,6 +55,45 @@ Score is the sum, capped at 100. 50 or more is `act`, 25 or more is `watch`.
 The RPC reads run in `scripts/snapshot.mjs` and are written to `data/onchain.json` and
 `docs/onchain.json` with their timestamp and slot. The browser reads that snapshot and calls
 CoinGecko and Jupiter live.
+
+## The brief
+
+`npm run run` writes `data/last-run.json` and prints a brief. Every finding in it names four
+things: the rule that fired, the value it compared, the threshold that made it fire, and the
+call that returned the value.
+
+```
+## JTO, risk 82/100 (act)
+Why it moved: It is down 2.19% in the last hour, down 5.10% over 24h, down 24.13% over 7d;
+turnover is 30.99% of market cap and price sits 0% up its 24h range.
+- Very thin pool depth: $216,100 of on-chain liquidity (threshold 250000).
+  data point: liquidity = 216100. call: jupiter tokens/v2/search
+- Week down hard: -24.13% over 7d (threshold -15).
+  data point: change7d = -24.1281. call: https://api.coingecko.com/api/v3/coins/markets
+```
+
+The "why it moved" line is computed from the same numbers, not written by a model. A rule
+with no data behind it stays silent.
+
+## Use it as a tool: MCP server
+
+`npm run mcp` starts a stdio MCP server (newline-delimited JSON-RPC 2.0, no dependencies) so
+another agent can use SolWatch instead of reading about it. Three tools:
+
+| Tool | Arguments | Returns |
+| --- | --- | --- |
+| `get_token_facts` | `symbol` or `mint` | Live CoinGecko market data plus Solana on-chain facts for that token |
+| `score_token` | `symbol`, `mint`, or `token` (an object, scored offline) | Score, verdict, and every signal with its value, threshold and endpoint |
+| `build_swap` | `from`, `to`, `amount`, optional `symbol` | Base64 of an unsigned Solana transaction for the caller to sign |
+
+Example session:
+
+```
+node mcp/server.mjs
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"any","version":"1"}}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"score_token","arguments":{"symbol":"JTO"}}}
+```
 
 ## What runs on its own
 
@@ -106,6 +146,7 @@ npm run run          # the agent: scores the watchlist, writes data/last-run.jso
 npm test             # the policy's unit tests
 npm run proof        # prepare, sign and verify a fresh transaction
 npm run verify       # verify the published signature offline
+npm run mcp          # start the MCP server on stdio
 npm start            # local server with the same dashboard
 npm run video        # record docs/demo.mp4 against the published page
 ```
@@ -117,7 +158,9 @@ the GitHub Pages link above.
 
 Tested, and true of the build in this repository:
 
-- `npm test`: 9 unit tests over the scoring policy and the movement reader, all passing.
+- `npm test`: 14 unit tests, all passing: the scoring policy, the movement reader, the brief's
+  data-point-and-call lines, and a real MCP session over stdio (initialize, tools/list, an
+  offline score, and an error case).
 - `npm run snapshot` against Solana mainnet: 10 of 10 watchlist mints read, including mint and
   freeze authority, supply and top-10 holder share (see the slot and timestamp in
   `data/onchain.json`).

@@ -170,7 +170,12 @@ function renderBrief(run) {
   for (const t of run.findings.slice(0, 6)) {
     lines.push('');
     lines.push(`${t.symbol} (${t.verdict}, ${t.score}/100)`);
-    for (const s of t.signals.slice(0, 3)) lines.push(`  - ${s.label}: ${s.detail}`);
+    lines.push(`  Why it moved: ${movement(t)}`);
+    for (const s of t.signals.slice(0, 3)) {
+      const e = s.evidence || {};
+      const cmp = e.threshold != null ? ` (threshold ${e.threshold})` : '';
+      lines.push(`  - ${s.label}: ${s.detail}${cmp}. data point: ${e.field} = ${e.value}. call: ${e.endpoint}`);
+    }
   }
   if (!run.findings.length) lines.push('', 'Nothing to escalate.');
   $('#brief').textContent = lines.join('\n');

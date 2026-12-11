@@ -3,6 +3,18 @@
 // exact number and source behind each finding.
 import { markets, attribution } from './coingecko.mjs';
 import { onchainFacts } from './solana.mjs';
+import { buildBrief } from './brief.mjs';
+import { readFile } from 'node:fs/promises';
+
+// The scheduled job writes a Solana RPC snapshot. When it is present, its authority,
+// supply and holder numbers win over the indexer's, because they come from the chain.
+async function loadSnapshot() {
+  try {
+    return JSON.parse(await readFile(new URL('../data/onchain.json', import.meta.url), 'utf8'));
+  } catch {
+    return null;
+  }
+}
 
 const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
 const pct = (n) => `${(n * 100).toFixed(2)}%`;
@@ -60,10 +72,22 @@ export async function runAgent(watchlist) {
   const startedAt = new Date().toISOString();
   const rows = await markets(watchlist.map((w) => w.coingeckoId).filter(Boolean));
   const byId = new Map(rows.map((r) => [r.id, r]));
+  const snapshot = await loadSnapshot();
   const tokens = [];
   for (const w of watchlist) {
     const m = byId.get(w.coingeckoId) || {};
     const facts = w.mint ? await onchainFacts(w.mint) : { ok: false, error: 'no mint' };
+    const chain = snapshot?.tokens?.[w.mint];
+    if (chain?.ok) {
+      facts.mintAuthorityDisabled = chain.mintAuthority === null;
+      facts.freezeAuthorityDisabled = chain.freezeAuthority === null;
+      if (typeof chain.top10Share === 'number') facts.topHoldersShare = chain.top10Share;
+      facts.supply = chain.supply;
+      facts.chainEndpoint = chain.endpoint;
+      facts.chainFetchedAt = snapshot.fetchedAt;
+      if (!facts.endpoint) facts.endpoint = chain.endpoint;
+      facts.ok = true;
+    }
     const t = {
       symbol: w.symbol, name: w.name, mint: w.mint, role: w.role, coingeckoId: w.coingeckoId,
       price: m.price ?? null, mcap: m.mcap ?? null, volume24h: m.volume24h ?? null,
@@ -85,25 +109,4 @@ export async function runAgent(watchlist) {
     ],
     tokens, findings, brief: buildBrief(tokens, findings, startedAt),
   };
-}
-
-function buildBrief(tokens, findings, startedAt) {
-  const L = [];
-  L.push(`# SolWatch brief, ${new Date(startedAt).toUTCString()}`);
-  L.push('');
-  L.push(`${tokens.length} Solana tokens checked against policy. ${findings.length} need attention.`);
-  if (!findings.length) {
-    L.push('');
-    L.push('Nothing crossed a threshold. Every token is inside its policy band.');
-  }
-  for (const t of findings.slice(0, 6)) {
-    L.push('');
-    L.push(`## ${t.symbol}, risk ${t.score}/100 (${t.verdict})`);
-    for (const s of t.signals.slice(0, 3)) L.push(`- ${s.label}: ${s.detail} (${s.evidence.field} = ${s.evidence.value})`);
-    if (t.action) L.push(`- Do: ${t.action.proposal}`);
-  }
-  L.push('');
-  L.push('---');
-  L.push(`Data by CoinGecko and Jupiter on Solana mainnet. Every number above is the value the rule compared, not a model estimate.`);
-  return L.join('\n');
 }
