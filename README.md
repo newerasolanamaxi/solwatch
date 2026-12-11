@@ -2,6 +2,9 @@
 
 An autonomous risk watchdog for a Solana token watchlist. It reads CoinGecko market data and on-chain Solana facts, scores every token against a written policy, and publishes a brief that names the exact value each finding compared. When something crosses a threshold it can build an unsigned de-risk transaction for you to sign in your own wallet. It never holds a key and never sends a transaction.
 
+**Live demo:** https://newerasolanamaxi.github.io/solwatch/ (a static capture of one real run, the agent itself runs from this repo with `npm start`).
+**Demo video:** [docs/demo.mp4](docs/demo.mp4), 29 seconds, recorded from the running app.
+
 ![SolWatch dashboard](screenshots/1-dashboard.png)
 ![Findings with evidence](screenshots/2-findings.png)
 ![De-risk transaction builder](screenshots/3-transaction.png)
