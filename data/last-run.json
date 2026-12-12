@@ -1,6 +1,6 @@
 {
- "startedAt": "2026-12-11T22:59:21.595Z",
- "finishedAt": "2026-12-11T22:59:21.923Z",
+ "startedAt": "2026-12-12T00:03:21.085Z",
+ "finishedAt": "2026-12-12T00:03:22.359Z",
  "attribution": "Data by CoinGecko",
  "sources": [
   "CoinGecko /coins/markets: price, market cap, 24h volume, 1h/24h/7d/30d change",
@@ -13,56 +13,44 @@
    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
    "role": "alt",
    "coingeckoId": "jito-governance-token",
-   "price": 0.153674,
-   "mcap": 84844838,
-   "volume24h": 11817853,
-   "change1h": 0.0707,
-   "change24h": -0.8463,
-   "change7d": -15.761,
-   "change30d": -53.4104,
+   "price": 0.155779,
+   "mcap": 86052494,
+   "volume24h": 11750140,
+   "change1h": 1.328,
+   "change24h": 0.44974,
+   "change7d": -3.7991,
+   "change30d": -51.9178,
    "high24h": 0.158887,
    "low24h": 0.146452,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
-    "holderCount": 90056,
-    "liquidityUsd": 219567.2489468588,
-    "topHoldersShare": 0.5252306589225185,
+    "holderCount": 90055,
+    "liquidityUsd": 221159.35979102453,
+    "topHoldersShare": 0.5252306617873239,
     "mintAuthorityDisabled": true,
     "freezeAuthorityDisabled": true,
-    "holderChange24h": -0.037740037740037743,
-    "priceChange24hOnchain": -1.1221670276861466,
-    "organicScore": 70.3354790523866,
+    "holderChange24h": -0.042178637630004547,
+    "priceChange24hOnchain": 0.36668906220409625,
+    "organicScore": 69.94101599823209,
     "verified": true,
-    "at": "2026-12-11T22:59:21.863Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)",
+    "at": "2026-12-12T00:03:21.983Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)",
     "supply": 985840276.5859053,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
    "signals": [
     {
      "id": "liquidity",
      "label": "Very thin pool depth",
      "points": 25,
-     "detail": "$219,567 of on-chain liquidity",
+     "detail": "$221,159 of on-chain liquidity",
      "evidence": {
       "field": "liquidity",
-      "value": 219567.2489468588,
+      "value": 221159.35979102453,
       "threshold": 250000,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)"
-     }
-    },
-    {
-     "id": "momentum7d",
-     "label": "Week down hard",
-     "points": 20,
-     "detail": "-15.76% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -15.761,
-      "threshold": -15,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)"
      }
     },
     {
@@ -72,30 +60,30 @@
      "detail": "Top holders own 52.52% of supply",
      "evidence": {
       "field": "audit.topHoldersPercentage",
-      "value": 0.5252306589225185,
+      "value": 0.5252306617873239,
       "threshold": 0.4,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)"
      }
     },
     {
      "id": "holdersLeaving",
      "label": "Holders leaving",
      "points": 10,
-     "detail": "-3.77% holders in 24h",
+     "detail": "-4.22% holders in 24h",
      "evidence": {
       "field": "stats24h.holderChange",
-      "value": -0.037740037740037743,
+      "value": -0.042178637630004547,
       "threshold": -0.01,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)"
      }
     }
    ],
-   "score": 67,
-   "verdict": "act",
+   "score": 47,
+   "verdict": "watch",
    "action": {
     "token": "JTO",
     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-    "why": "Very thin pool depth: $219,567 of on-chain liquidity",
+    "why": "Very thin pool depth: $221,159 of on-chain liquidity",
     "proposal": "Reduce JTO exposure. SolWatch can build an unsigned transfer of JTO to an address you choose; you sign it in your own wallet, and the agent never signs or sends.",
     "signable": true
    }
@@ -106,32 +94,32 @@
    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
    "role": "stable",
    "coingeckoId": "usd-coin",
-   "price": 0.999795,
-   "mcap": 69471965832,
-   "volume24h": 11608593887,
-   "change1h": -0.0005,
-   "change24h": 0.01461,
-   "change7d": 0.0641,
-   "change30d": 0.0107,
+   "price": 0.999837,
+   "mcap": 69474641967,
+   "volume24h": 11526482302,
+   "change1h": 0.0056,
+   "change24h": 0.01801,
+   "change7d": 0.0467,
+   "change30d": 0.0272,
    "high24h": 0.999839,
    "low24h": 0.999607,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
     "holderCount": 5248202,
-    "liquidityUsd": 320597905.338183,
-    "topHoldersShare": 0.24250380665264504,
+    "liquidityUsd": 320049932.3313847,
+    "topHoldersShare": 0.24258700625053076,
     "mintAuthorityDisabled": false,
     "freezeAuthorityDisabled": false,
     "holderChange24h": null,
-    "priceChange24hOnchain": 0.01563380237314916,
+    "priceChange24hOnchain": 0.01760752948071982,
     "organicScore": 100,
     "verified": true,
-    "at": "2026-12-11T22:59:21.827Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378567)",
-    "supply": 8504511279.771093,
+    "at": "2026-12-12T00:03:21.872Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)",
+    "supply": 8501596495.468532,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
    "signals": [
     {
@@ -142,7 +130,7 @@
      "evidence": {
       "field": "audit.mintAuthorityDisabled",
       "value": false,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378567)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)"
      }
     },
     {
@@ -153,7 +141,7 @@
      "evidence": {
       "field": "audit.freezeAuthorityDisabled",
       "value": false,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378567)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)"
      }
     }
    ],
@@ -173,13 +161,13 @@
    "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
    "role": "stable",
    "coingeckoId": "tether",
-   "price": 0.999387,
-   "mcap": 171787963679,
-   "volume24h": 41225749767,
-   "change1h": -0.0163,
-   "change24h": 0.00363,
-   "change7d": 0.0799,
-   "change30d": 0.0141,
+   "price": 0.999421,
+   "mcap": 171800183837,
+   "volume24h": 40873908460,
+   "change1h": 0.0089,
+   "change24h": -0.00214,
+   "change7d": 0.0565,
+   "change30d": 0.0251,
    "high24h": 0.999661,
    "low24h": 0.999241,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
@@ -190,7 +178,7 @@
     "freezeAuthorityDisabled": false,
     "supply": 3839902552.957901,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
     "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
    },
    "signals": [
@@ -233,13 +221,13 @@
    "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
    "role": "lst",
    "coingeckoId": "jito-staked-sol",
-   "price": 75.03,
-   "mcap": 571795225,
-   "volume24h": 16549101,
-   "change1h": 1.2472,
-   "change24h": -1.991,
-   "change7d": -8.6225,
-   "change30d": -32.8579,
+   "price": 75.32,
+   "mcap": 573903184,
+   "volume24h": 17330070,
+   "change1h": 0.2392,
+   "change24h": -1.164,
+   "change7d": 1.3781,
+   "change30d": -31.0884,
    "high24h": 77.12,
    "low24h": 73.59,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
@@ -248,9 +236,9 @@
     "error": "Jupiter 429 on /tokens/v2/search?query=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
     "mintAuthorityDisabled": false,
     "freezeAuthorityDisabled": true,
-    "supply": 7619014.006404775,
+    "supply": 7594126.856626541,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
     "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"
    },
    "signals": [
@@ -264,21 +252,9 @@
       "value": false,
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"
      }
-    },
-    {
-     "id": "momentum7d",
-     "label": "Week drifting down",
-     "points": 10,
-     "detail": "-8.62% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -8.6225,
-      "threshold": -8,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
-     }
     }
    ],
-   "score": 40,
+   "score": 30,
    "verdict": "watch",
    "action": {
     "token": "JitoSOL",
@@ -294,32 +270,32 @@
    "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
    "role": "alt",
    "coingeckoId": "pyth-network",
-   "price": 0.04181052,
-   "mcap": 329194941,
-   "volume24h": 11427310,
-   "change1h": 0.1312,
-   "change24h": 1.75962,
-   "change7d": -2.1142,
-   "change30d": -37.3265,
+   "price": 0.04223367,
+   "mcap": 332663239,
+   "volume24h": 11616739,
+   "change1h": 1.2271,
+   "change24h": 3.45868,
+   "change7d": 12.4259,
+   "change30d": -34.4696,
    "high24h": 0.04227198,
    "low24h": 0.04019114,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
-    "holderCount": 299454,
-    "liquidityUsd": 317998.91653652175,
+    "holderCount": 299453,
+    "liquidityUsd": 324407.8475631484,
     "topHoldersShare": 0.44591894507953195,
     "mintAuthorityDisabled": true,
     "freezeAuthorityDisabled": true,
-    "holderChange24h": -0.0016696776520324988,
-    "priceChange24hOnchain": 2.002513216300847,
+    "holderChange24h": -0.0010018166274845053,
+    "priceChange24hOnchain": 3.324678231216428,
     "organicScore": 75,
     "verified": true,
-    "at": "2026-12-11T22:59:21.883Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378277)",
+    "at": "2026-12-12T00:03:22.041Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396490)",
     "supply": 9999957727.414448,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
    "signals": [
     {
@@ -331,67 +307,23 @@
       "field": "audit.topHoldersPercentage",
       "value": 0.44591894507953195,
       "threshold": 0.4,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378277)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396490)"
      }
     },
     {
      "id": "liquidity",
      "label": "Thin pool depth",
      "points": 12,
-     "detail": "$317,999 of on-chain liquidity",
+     "detail": "$324,408 of on-chain liquidity",
      "evidence": {
       "field": "liquidity",
-      "value": 317998.91653652175,
+      "value": 324407.8475631484,
       "threshold": 1000000,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378277)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396490)"
      }
     }
    ],
    "score": 24,
-   "verdict": "ok",
-   "action": null
-  },
-  {
-   "symbol": "WIF",
-   "name": "catwifhat",
-   "mint": "HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
-   "role": "alt",
-   "coingeckoId": "dogwifcoin",
-   "price": 0.114801,
-   "mcap": 114675913,
-   "volume24h": 26740032,
-   "change1h": -0.6972,
-   "change24h": -0.82296,
-   "change7d": -16.7135,
-   "change30d": -27.8211,
-   "high24h": 0.117476,
-   "low24h": 0.112657,
-   "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
-   "facts": {
-    "ok": true,
-    "error": "Jupiter 429 on /tokens/v2/search?query=HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
-    "mintAuthorityDisabled": true,
-    "freezeAuthorityDisabled": true,
-    "supply": 999378855.795383,
-    "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
-    "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump"
-   },
-   "signals": [
-    {
-     "id": "momentum7d",
-     "label": "Week down hard",
-     "points": 20,
-     "detail": "-16.71% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -16.7135,
-      "threshold": -15,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
-     }
-    }
-   ],
-   "score": 20,
    "verdict": "ok",
    "action": null
   },
@@ -401,48 +333,35 @@
    "mint": "So11111111111111111111111111111111111111112",
    "role": "majors",
    "coingeckoId": "solana",
-   "price": 57.21,
-   "mcap": 33990178001,
-   "volume24h": 3235231742,
-   "change1h": 1.2289,
-   "change24h": -1.68023,
-   "change7d": -8.6841,
-   "change30d": -33.0818,
+   "price": 57.32,
+   "mcap": 34057364462,
+   "volume24h": 3127845050,
+   "change1h": 0.1944,
+   "change24h": -1.14089,
+   "change7d": 1.3501,
+   "change30d": -31.2987,
    "high24h": 58.69,
    "low24h": 55.98,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
     "holderCount": 3820662,
-    "liquidityUsd": 682668088.0498209,
+    "liquidityUsd": 681671752.2500618,
     "topHoldersShare": 0.005787244405990802,
     "mintAuthorityDisabled": true,
     "freezeAuthorityDisabled": true,
     "holderChange24h": null,
-    "priceChange24hOnchain": -1.7660373247175671,
-    "organicScore": 99.11399538243003,
+    "priceChange24hOnchain": -1.1318758525114276,
+    "organicScore": 98.95917412919721,
     "verified": true,
-    "at": "2026-12-11T22:59:21.817Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378558)",
+    "at": "2026-12-12T00:03:21.825Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396472)",
     "supply": 0,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts So11111111111111111111111111111111111111112",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
-   "signals": [
-    {
-     "id": "momentum7d",
-     "label": "Week drifting down",
-     "points": 10,
-     "detail": "-8.68% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -8.6841,
-      "threshold": -8,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
-     }
-    }
-   ],
-   "score": 10,
+   "signals": [],
+   "score": 0,
    "verdict": "ok",
    "action": null
   },
@@ -452,48 +371,35 @@
    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
    "role": "alt",
    "coingeckoId": "jupiter-exchange-solana",
-   "price": 0.195055,
-   "mcap": 647049272,
-   "volume24h": 36435079,
-   "change1h": 0.4593,
-   "change24h": 0.54678,
-   "change7d": -12.3165,
-   "change30d": -25.8219,
+   "price": 0.195194,
+   "mcap": 648102368,
+   "volume24h": 36586010,
+   "change1h": 0.2426,
+   "change24h": 0.57324,
+   "change7d": -0.2163,
+   "change30d": -23.2107,
    "high24h": 0.195372,
    "low24h": 0.186281,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
-    "holderCount": 834904,
-    "liquidityUsd": 3288648.8000601223,
-    "topHoldersShare": 0.1497982869753762,
+    "holderCount": 834892,
+    "liquidityUsd": 3304029.774268162,
+    "topHoldersShare": 0.149799534965101,
     "mintAuthorityDisabled": true,
     "freezeAuthorityDisabled": true,
-    "holderChange24h": 0.00335379146124694,
-    "priceChange24hOnchain": 0.5059689303763665,
-    "organicScore": 96.34933372237322,
+    "holderChange24h": 0.001317553040493196,
+    "priceChange24hOnchain": 0.7274859120342292,
+    "organicScore": 96.17422096969983,
     "verified": true,
-    "at": "2026-12-11T22:59:21.841Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378507)",
-    "supply": 6861485326.532198,
+    "at": "2026-12-12T00:03:21.931Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)",
+    "supply": 6861485326.50648,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
-   "signals": [
-    {
-     "id": "momentum7d",
-     "label": "Week drifting down",
-     "points": 10,
-     "detail": "-12.32% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -12.3165,
-      "threshold": -8,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
-     }
-    }
-   ],
-   "score": 10,
+   "signals": [],
+   "score": 0,
    "verdict": "ok",
    "action": null
   },
@@ -504,12 +410,12 @@
    "role": "alt",
    "coingeckoId": "raydium",
    "price": 1.14,
-   "mcap": 307172570,
-   "volume24h": 15039211,
-   "change1h": 0.4543,
-   "change24h": -1.18323,
-   "change7d": -4.764,
-   "change30d": -31.0132,
+   "mcap": 307742205,
+   "volume24h": 15017835,
+   "change1h": 0.2459,
+   "change24h": -1.11355,
+   "change7d": 8.2776,
+   "change30d": -29.4123,
    "high24h": 1.17,
    "low24h": 1.12,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
@@ -520,7 +426,7 @@
     "freezeAuthorityDisabled": true,
     "supply": 554997242.61401,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
     "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"
    },
    "signals": [],
@@ -534,13 +440,13 @@
    "mint": "DAqFQV5woY3zgNzwxz6i2xVgLa1ZjoZcwaK1kgp2Httb",
    "role": "alt",
    "coingeckoId": "bonk",
-   "price": 0.00000188,
-   "mcap": 165893622,
-   "volume24h": 12517364,
-   "change1h": 0.7045,
-   "change24h": 1.74232,
-   "change7d": -3.7037,
-   "change30d": -33.4888,
+   "price": 0.0000019,
+   "mcap": 166351267,
+   "volume24h": 12789359,
+   "change1h": 0.5033,
+   "change24h": 1.49797,
+   "change7d": 9.6284,
+   "change30d": -30.9345,
    "high24h": 0.00000189,
    "low24h": 0.00000182,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
@@ -551,8 +457,39 @@
     "freezeAuthorityDisabled": true,
     "supply": 1000000000,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts DAqFQV5woY3zgNzwxz6i2xVgLa1ZjoZcwaK1kgp2Httb",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
     "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts DAqFQV5woY3zgNzwxz6i2xVgLa1ZjoZcwaK1kgp2Httb"
+   },
+   "signals": [],
+   "score": 0,
+   "verdict": "ok",
+   "action": null
+  },
+  {
+   "symbol": "WIF",
+   "name": "catwifhat",
+   "mint": "HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
+   "role": "alt",
+   "coingeckoId": "dogwifcoin",
+   "price": 0.116096,
+   "mcap": 116029574,
+   "volume24h": 26854193,
+   "change1h": 1.1856,
+   "change24h": 0.16567,
+   "change7d": -2.504,
+   "change30d": -25.1844,
+   "high24h": 0.117476,
+   "low24h": 0.112657,
+   "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
+   "facts": {
+    "ok": true,
+    "error": "Jupiter 429 on /tokens/v2/search?query=HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
+    "mintAuthorityDisabled": true,
+    "freezeAuthorityDisabled": true,
+    "supply": 999378855.795383,
+    "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
+    "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HSwBnbLRMeyxfYGwjwLegCYViHGjSDzkt3oZ4MhYpump"
    },
    "signals": [],
    "score": 0,
@@ -567,56 +504,44 @@
    "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
    "role": "alt",
    "coingeckoId": "jito-governance-token",
-   "price": 0.153674,
-   "mcap": 84844838,
-   "volume24h": 11817853,
-   "change1h": 0.0707,
-   "change24h": -0.8463,
-   "change7d": -15.761,
-   "change30d": -53.4104,
+   "price": 0.155779,
+   "mcap": 86052494,
+   "volume24h": 11750140,
+   "change1h": 1.328,
+   "change24h": 0.44974,
+   "change7d": -3.7991,
+   "change30d": -51.9178,
    "high24h": 0.158887,
    "low24h": 0.146452,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
-    "holderCount": 90056,
-    "liquidityUsd": 219567.2489468588,
-    "topHoldersShare": 0.5252306589225185,
+    "holderCount": 90055,
+    "liquidityUsd": 221159.35979102453,
+    "topHoldersShare": 0.5252306617873239,
     "mintAuthorityDisabled": true,
     "freezeAuthorityDisabled": true,
-    "holderChange24h": -0.037740037740037743,
-    "priceChange24hOnchain": -1.1221670276861466,
-    "organicScore": 70.3354790523866,
+    "holderChange24h": -0.042178637630004547,
+    "priceChange24hOnchain": 0.36668906220409625,
+    "organicScore": 69.94101599823209,
     "verified": true,
-    "at": "2026-12-11T22:59:21.863Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)",
+    "at": "2026-12-12T00:03:21.983Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)",
     "supply": 985840276.5859053,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
    "signals": [
     {
      "id": "liquidity",
      "label": "Very thin pool depth",
      "points": 25,
-     "detail": "$219,567 of on-chain liquidity",
+     "detail": "$221,159 of on-chain liquidity",
      "evidence": {
       "field": "liquidity",
-      "value": 219567.2489468588,
+      "value": 221159.35979102453,
       "threshold": 250000,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)"
-     }
-    },
-    {
-     "id": "momentum7d",
-     "label": "Week down hard",
-     "points": 20,
-     "detail": "-15.76% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -15.761,
-      "threshold": -15,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)"
      }
     },
     {
@@ -626,30 +551,30 @@
      "detail": "Top holders own 52.52% of supply",
      "evidence": {
       "field": "audit.topHoldersPercentage",
-      "value": 0.5252306589225185,
+      "value": 0.5252306617873239,
       "threshold": 0.4,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)"
      }
     },
     {
      "id": "holdersLeaving",
      "label": "Holders leaving",
      "points": 10,
-     "detail": "-3.77% holders in 24h",
+     "detail": "-4.22% holders in 24h",
      "evidence": {
       "field": "stats24h.holderChange",
-      "value": -0.037740037740037743,
+      "value": -0.042178637630004547,
       "threshold": -0.01,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480376155)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396153)"
      }
     }
    ],
-   "score": 67,
-   "verdict": "act",
+   "score": 47,
+   "verdict": "watch",
    "action": {
     "token": "JTO",
     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-    "why": "Very thin pool depth: $219,567 of on-chain liquidity",
+    "why": "Very thin pool depth: $221,159 of on-chain liquidity",
     "proposal": "Reduce JTO exposure. SolWatch can build an unsigned transfer of JTO to an address you choose; you sign it in your own wallet, and the agent never signs or sends.",
     "signable": true
    }
@@ -660,32 +585,32 @@
    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
    "role": "stable",
    "coingeckoId": "usd-coin",
-   "price": 0.999795,
-   "mcap": 69471965832,
-   "volume24h": 11608593887,
-   "change1h": -0.0005,
-   "change24h": 0.01461,
-   "change7d": 0.0641,
-   "change30d": 0.0107,
+   "price": 0.999837,
+   "mcap": 69474641967,
+   "volume24h": 11526482302,
+   "change1h": 0.0056,
+   "change24h": 0.01801,
+   "change7d": 0.0467,
+   "change30d": 0.0272,
    "high24h": 0.999839,
    "low24h": 0.999607,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
    "facts": {
     "ok": true,
     "holderCount": 5248202,
-    "liquidityUsd": 320597905.338183,
-    "topHoldersShare": 0.24250380665264504,
+    "liquidityUsd": 320049932.3313847,
+    "topHoldersShare": 0.24258700625053076,
     "mintAuthorityDisabled": false,
     "freezeAuthorityDisabled": false,
     "holderChange24h": null,
-    "priceChange24hOnchain": 0.01563380237314916,
+    "priceChange24hOnchain": 0.01760752948071982,
     "organicScore": 100,
     "verified": true,
-    "at": "2026-12-11T22:59:21.827Z",
-    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378567)",
-    "supply": 8504511279.771093,
+    "at": "2026-12-12T00:03:21.872Z",
+    "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)",
+    "supply": 8501596495.468532,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z"
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z"
    },
    "signals": [
     {
@@ -696,7 +621,7 @@
      "evidence": {
       "field": "audit.mintAuthorityDisabled",
       "value": false,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378567)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)"
      }
     },
     {
@@ -707,7 +632,7 @@
      "evidence": {
       "field": "audit.freezeAuthorityDisabled",
       "value": false,
-      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480378567)"
+      "endpoint": "jupiter tokens/v2/search (solana mainnet, price block 480396480)"
      }
     }
    ],
@@ -727,13 +652,13 @@
    "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
    "role": "stable",
    "coingeckoId": "tether",
-   "price": 0.999387,
-   "mcap": 171787963679,
-   "volume24h": 41225749767,
-   "change1h": -0.0163,
-   "change24h": 0.00363,
-   "change7d": 0.0799,
-   "change30d": 0.0141,
+   "price": 0.999421,
+   "mcap": 171800183837,
+   "volume24h": 40873908460,
+   "change1h": 0.0089,
+   "change24h": -0.00214,
+   "change7d": 0.0565,
+   "change30d": 0.0251,
    "high24h": 0.999661,
    "low24h": 0.999241,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
@@ -744,7 +669,7 @@
     "freezeAuthorityDisabled": false,
     "supply": 3839902552.957901,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
     "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
    },
    "signals": [
@@ -787,13 +712,13 @@
    "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
    "role": "lst",
    "coingeckoId": "jito-staked-sol",
-   "price": 75.03,
-   "mcap": 571795225,
-   "volume24h": 16549101,
-   "change1h": 1.2472,
-   "change24h": -1.991,
-   "change7d": -8.6225,
-   "change30d": -32.8579,
+   "price": 75.32,
+   "mcap": 573903184,
+   "volume24h": 17330070,
+   "change1h": 0.2392,
+   "change24h": -1.164,
+   "change7d": 1.3781,
+   "change30d": -31.0884,
    "high24h": 77.12,
    "low24h": 73.59,
    "endpoint": "https://api.coingecko.com/api/v3/coins/markets",
@@ -802,9 +727,9 @@
     "error": "Jupiter 429 on /tokens/v2/search?query=J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
     "mintAuthorityDisabled": false,
     "freezeAuthorityDisabled": true,
-    "supply": 7619014.006404775,
+    "supply": 7594126.856626541,
     "chainEndpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
-    "chainFetchedAt": "2026-12-11T22:59:21.472Z",
+    "chainFetchedAt": "2026-12-12T00:03:20.965Z",
     "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"
    },
    "signals": [
@@ -818,21 +743,9 @@
       "value": false,
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"
      }
-    },
-    {
-     "id": "momentum7d",
-     "label": "Week drifting down",
-     "points": 10,
-     "detail": "-8.62% over 7d",
-     "evidence": {
-      "field": "change7d",
-      "value": -8.6225,
-      "threshold": -8,
-      "endpoint": "https://api.coingecko.com/api/v3/coins/markets"
-     }
     }
    ],
-   "score": 40,
+   "score": 30,
    "verdict": "watch",
    "action": {
     "token": "JitoSOL",
@@ -843,5 +756,5 @@
    }
   }
  ],
- "brief": "# SolWatch brief, Fri, 11 Dec 2026 22:59:21 GMT\n\n10 Solana tokens checked against policy. 4 need attention.\n10 of 10 carried on-chain facts on this run (mint authority, freeze authority, top-10 holder share).\n\n## JTO, risk 67/100 (act)\nWhy it moved: It is down 0.85% over 24h, down 15.76% over 7d; turnover is 13.93% of market cap and price sits 58% up its 24h range.\n- Very thin pool depth: $219,567 of on-chain liquidity (threshold 250000). data point: liquidity = 219,567. call: jupiter tokens/v2/search (solana mainnet, price block 480376155)\n- Week down hard: -15.76% over 7d (threshold -15). data point: change7d = -15.761. call: https://api.coingecko.com/api/v3/coins/markets\n- Moderately concentrated: Top holders own 52.52% of supply (threshold 0.4). data point: audit.topHoldersPercentage = 0.5252. call: jupiter tokens/v2/search (solana mainnet, price block 480376155)\n- Holders leaving: -3.77% holders in 24h (threshold -0.01). data point: stats24h.holderChange = -0.0377. call: jupiter tokens/v2/search (solana mainnet, price block 480376155)\n- Do: Reduce JTO exposure. SolWatch can build an unsigned transfer of JTO to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDC, risk 42/100 (watch)\nWhy it moved: It is up 0.01% over 24h, up 0.06% over 7d; turnover is 16.71% of market cap and price sits 81% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 480378567)\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 480378567)\n- Do: Reduce USDC exposure. SolWatch can build an unsigned transfer of USDC to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDT, risk 42/100 (watch)\nWhy it moved: It is up 0.00% over 24h, up 0.08% over 7d; turnover is 24.00% of market cap and price sits 35% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Do: Reduce USDT exposure. SolWatch can build an unsigned transfer of USDT to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## JitoSOL, risk 40/100 (watch)\nWhy it moved: It is down 1.99% over 24h, down 8.62% over 7d; turnover is 2.89% of market cap and price sits 41% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\n- Week drifting down: -8.62% over 7d (threshold -8). data point: change7d = -8.6225. call: https://api.coingecko.com/api/v3/coins/markets\n- Do: Reduce JitoSOL exposure. SolWatch can build an unsigned transfer of JitoSOL to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n---\nSources on this run:\n- CoinGecko /coins/markets: price, market cap, 24h volume, 1h/24h/7d/30d change, 24h range, distance from ATH\n- Solana mainnet RPC getAccountInfo: mint authority, freeze authority, supply\n- Solana mainnet RPC getTokenLargestAccounts: top-10 holder share\n- Jupiter token API: pool liquidity, holder count, 24h holder change\n\nEvery number above is the value the rule compared, with the call that returned it."
+ "brief": "# SolWatch brief, Sat, 12 Dec 2026 00:03:21 GMT\n\n10 Solana tokens checked against policy. 4 need attention.\n10 of 10 carried on-chain facts on this run (mint authority, freeze authority, top-10 holder share).\n\n## JTO, risk 47/100 (watch)\nWhy it moved: It is up 0.45% over 24h, down 3.80% over 7d; turnover is 13.65% of market cap and price sits 75% up its 24h range.\n- Very thin pool depth: $221,159 of on-chain liquidity (threshold 250000). data point: liquidity = 221,159. call: jupiter tokens/v2/search (solana mainnet, price block 480396153)\n- Moderately concentrated: Top holders own 52.52% of supply (threshold 0.4). data point: audit.topHoldersPercentage = 0.5252. call: jupiter tokens/v2/search (solana mainnet, price block 480396153)\n- Holders leaving: -4.22% holders in 24h (threshold -0.01). data point: stats24h.holderChange = -0.0422. call: jupiter tokens/v2/search (solana mainnet, price block 480396153)\n- Do: Reduce JTO exposure. SolWatch can build an unsigned transfer of JTO to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDC, risk 42/100 (watch)\nWhy it moved: It is up 0.02% over 24h, up 0.05% over 7d; turnover is 16.59% of market cap and price sits 99% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 480396480)\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 480396480)\n- Do: Reduce USDC exposure. SolWatch can build an unsigned transfer of USDC to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDT, risk 42/100 (watch)\nWhy it moved: It is down 0.00% over 24h, up 0.06% over 7d; turnover is 23.79% of market cap and price sits 43% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Do: Reduce USDT exposure. SolWatch can build an unsigned transfer of USDT to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## JitoSOL, risk 30/100 (watch)\nWhy it moved: It is down 1.16% over 24h, up 1.38% over 7d; turnover is 3.02% of market cap and price sits 49% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\n- Do: Reduce JitoSOL exposure. SolWatch can build an unsigned transfer of JitoSOL to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n---\nSources on this run:\n- CoinGecko /coins/markets: price, market cap, 24h volume, 1h/24h/7d/30d change, 24h range, distance from ATH\n- Solana mainnet RPC getAccountInfo: mint authority, freeze authority, supply\n- Solana mainnet RPC getTokenLargestAccounts: top-10 holder share\n- Jupiter token API: pool liquidity, holder count, 24h holder change\n\nEvery number above is the value the rule compared, with the call that returned it."
 }
