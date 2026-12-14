@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-14T02:26:28.923Z",
+  "fetchedAt": "2026-12-14T04:11:38.722Z",
   "rpc": "https://api.mainnet-beta.solana.com",
-  "slot": 481241829,
+  "slot": 481271220,
   "tokens": {
     "So11111111111111111111111111111111111111112": {
       "ok": true,
@@ -17,7 +17,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
       "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
-      "supply": 8454399552.965278,
+      "supply": 8462831965.309358,
       "decimals": 6,
       "top10Share": null
     },
@@ -80,7 +80,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "mintAuthority": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
       "freezeAuthority": null,
-      "supply": 7599495.743022507,
+      "supply": 7599573.124699709,
       "decimals": 9,
       "top10Share": null
     },
