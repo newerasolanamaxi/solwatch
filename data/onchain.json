@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-27T14:15:03.648Z",
+  "fetchedAt": "2026-12-27T18:55:54.112Z",
   "rpc": "https://api.mainnet-beta.solana.com",
-  "slot": 486626416,
+  "slot": 486704260,
   "tokens": {
     "So11111111111111111111111111111111111111112": {
       "ok": true,
@@ -17,7 +17,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
       "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
-      "supply": 7721991743.03385,
+      "supply": 7714179617.707357,
       "decimals": 6,
       "top10Share": null
     },
@@ -26,7 +26,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
       "mintAuthority": null,
       "freezeAuthority": null,
-      "supply": 6861485270.427488,
+      "supply": 6861485267.519938,
       "decimals": 6,
       "top10Share": null
     },
@@ -44,7 +44,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
       "mintAuthority": null,
       "freezeAuthority": null,
-      "supply": 9999957671.421272,
+      "supply": 9999957671.415745,
       "decimals": 6,
       "top10Share": null
     },
@@ -53,7 +53,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
       "mintAuthority": null,
       "freezeAuthority": null,
-      "supply": 554997227.429585,
+      "supply": 554997226.811743,
       "decimals": 6,
       "top10Share": null
     },
@@ -80,7 +80,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
       "mintAuthority": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
       "freezeAuthority": null,
-      "supply": 7396889.185792114,
+      "supply": 7397189.710917941,
       "decimals": 9,
       "top10Share": null
     },
@@ -89,7 +89,7 @@
       "endpoint": "POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
       "mintAuthority": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
       "freezeAuthority": "Q6XprfkF8RQQKoQVG33xT88H7wi8Uk1B1CC7YAs69Gi",
-      "supply": 3839902474.252691,
+      "supply": 3839902474.216497,
       "decimals": 6,
       "top10Share": null
     }
