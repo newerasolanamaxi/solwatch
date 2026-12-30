@@ -1,6 +1,16 @@
 {
- "ranAt": "2026-12-29T19:11:43.724Z",
+ "ranAt": "2026-12-30T00:39:34.508Z",
  "tokens": [
+  {
+   "symbol": "JTO",
+   "score": 47,
+   "verdict": "watch"
+  },
+  {
+   "symbol": "PYTH",
+   "score": 47,
+   "verdict": "watch"
+  },
   {
    "symbol": "USDC",
    "score": 42,
@@ -12,27 +22,17 @@
    "verdict": "watch"
   },
   {
-   "symbol": "PYTH",
-   "score": 37,
-   "verdict": "watch"
-  },
-  {
    "symbol": "JitoSOL",
    "score": 30,
    "verdict": "watch"
   },
   {
-   "symbol": "JTO",
-   "score": 24,
+   "symbol": "JUP",
+   "score": 10,
    "verdict": "ok"
   },
   {
    "symbol": "SOL",
-   "score": 0,
-   "verdict": "ok"
-  },
-  {
-   "symbol": "JUP",
    "score": 0,
    "verdict": "ok"
   },
@@ -52,6 +52,6 @@
    "verdict": "ok"
   }
  ],
- "findings": 4,
- "brief": "# SolWatch brief, Tue, 29 Dec 2026 19:11:43 GMT\n\n10 Solana tokens checked against policy. 4 need attention.\n10 of 10 carried on-chain facts on this run (mint authority, freeze authority, top-10 holder share).\n\n## USDC, risk 42/100 (watch)\nWhy it moved: It is up 0.00% over 24h, up 0.01% over 7d; turnover is 15.12% of market cap and price sits 60% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 487506678)\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 487506678)\n- Do: Reduce USDC exposure. SolWatch can build an unsigned transfer of USDC to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDT, risk 42/100 (watch)\nWhy it moved: It is up 0.00% over 24h, up 0.01% over 7d; turnover is 19.47% of market cap and price sits 56% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Do: Reduce USDT exposure. SolWatch can build an unsigned transfer of USDT to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## PYTH, risk 37/100 (watch)\nWhy it moved: It is up 1.41% over 24h, down 5.40% over 7d; turnover is 3.03% of market cap and price sits 34% up its 24h range.\n- Very thin pool depth: $228,300 of on-chain liquidity (threshold 250000). data point: liquidity = 228,300. call: jupiter tokens/v2/search (solana mainnet, price block 487506667)\n- Moderately concentrated: Top holders own 43.95% of supply (threshold 0.4). data point: audit.topHoldersPercentage = 0.4395. call: jupiter tokens/v2/search (solana mainnet, price block 487506667)\n- Do: Reduce PYTH exposure. SolWatch can build an unsigned transfer of PYTH to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## JitoSOL, risk 30/100 (watch)\nWhy it moved: It is up 0.08% over 24h, up 3.86% over 7d; turnover is 1.28% of market cap and price sits 14% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\n- Do: Reduce JitoSOL exposure. SolWatch can build an unsigned transfer of JitoSOL to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n---\nSources on this run:\n- CoinGecko /coins/markets: price, market cap, 24h volume, 1h/24h/7d/30d change, 24h range, distance from ATH\n- Solana mainnet RPC getAccountInfo: mint authority, freeze authority, supply\n- Solana mainnet RPC getTokenLargestAccounts: top-10 holder share\n- Jupiter token API: pool liquidity, holder count, 24h holder change\n\nEvery number above is the value the rule compared, with the call that returned it."
+ "findings": 5,
+ "brief": "# SolWatch brief, Wed, 30 Dec 2026 00:39:34 GMT\n\n10 Solana tokens checked against policy. 5 need attention.\n10 of 10 carried on-chain facts on this run (mint authority, freeze authority, top-10 holder share).\n\n## JTO, risk 47/100 (watch)\nWhy it moved: It is up 1.00% over 24h, up 16.66% over 7d; turnover is 14.09% of market cap and price sits 34% up its 24h range.\n- Very thin pool depth: $249,532 of on-chain liquidity (threshold 250000). data point: liquidity = 249,532. call: jupiter tokens/v2/search (solana mainnet, price block 487597342)\n- Moderately concentrated: Top holders own 52.52% of supply (threshold 0.4). data point: audit.topHoldersPercentage = 0.5252. call: jupiter tokens/v2/search (solana mainnet, price block 487597342)\n- Holders leaving: -2.10% holders in 24h (threshold -0.01). data point: stats24h.holderChange = -0.021. call: jupiter tokens/v2/search (solana mainnet, price block 487597342)\n- Do: Reduce JTO exposure. SolWatch can build an unsigned transfer of JTO to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## PYTH, risk 47/100 (watch)\nWhy it moved: It is down 0.19% over 24h, down 12.55% over 7d; turnover is 2.83% of market cap and price sits 31% up its 24h range.\n- Very thin pool depth: $227,154 of on-chain liquidity (threshold 250000). data point: liquidity = 227,154. call: jupiter tokens/v2/search (solana mainnet, price block 487596381)\n- Moderately concentrated: Top holders own 43.95% of supply (threshold 0.4). data point: audit.topHoldersPercentage = 0.4395. call: jupiter tokens/v2/search (solana mainnet, price block 487596381)\n- Week drifting down: -12.55% over 7d (threshold -8). data point: change7d = -12.553. call: https://api.coingecko.com/api/v3/coins/markets\n- Do: Reduce PYTH exposure. SolWatch can build an unsigned transfer of PYTH to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDC, risk 42/100 (watch)\nWhy it moved: It is up 0.00% over 24h, up 0.02% over 7d; turnover is 15.00% of market cap and price sits 69% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 487597514)\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: jupiter tokens/v2/search (solana mainnet, price block 487597514)\n- Do: Reduce USDC exposure. SolWatch can build an unsigned transfer of USDC to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## USDT, risk 42/100 (watch)\nWhy it moved: It is up 0.01% over 24h, up 0.02% over 7d; turnover is 18.83% of market cap and price sits 72% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Freeze authority still live: The deployer can freeze holder accounts. data point: audit.freezeAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB\n- Do: Reduce USDT exposure. SolWatch can build an unsigned transfer of USDT to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n## JitoSOL, risk 30/100 (watch)\nWhy it moved: It is down 0.73% over 24h, down 3.92% over 7d; turnover is 1.31% of market cap and price sits 45% up its 24h range.\n- Mint authority still live: The deployer can mint new supply at will. data point: audit.mintAuthorityDisabled = false. call: POST https://api.mainnet-beta.solana.com getAccountInfo+getTokenLargestAccounts J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn\n- Do: Reduce JitoSOL exposure. SolWatch can build an unsigned transfer of JitoSOL to an address you choose; you sign it in your own wallet, and the agent never signs or sends.\n\n---\nSources on this run:\n- CoinGecko /coins/markets: price, market cap, 24h volume, 1h/24h/7d/30d change, 24h range, distance from ATH\n- Solana mainnet RPC getAccountInfo: mint authority, freeze authority, supply\n- Solana mainnet RPC getTokenLargestAccounts: top-10 holder share\n- Jupiter token API: pool liquidity, holder count, 24h holder change\n\nEvery number above is the value the rule compared, with the call that returned it."
 }
